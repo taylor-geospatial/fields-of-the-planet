@@ -10,7 +10,7 @@
 <meta property="og:image" content="assets/hero-og.jpg" />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23faf9f7'/%3E%3Cg fill='none' stroke='%23004747' stroke-width='1.6'%3E%3Cpath d='M2 9 L13 2 L22 8 L11 15 Z'/%3E%3Cpath d='M2 9 L11 15 L11 22'/%3E%3Cpath d='M13 2 L13 9 L22 8'/%3E%3C/g%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<link rel="stylesheet" href="assets/fonts/paper/fonts.css" />
 <style>
   :root {
     --paper: #faf9f7;
@@ -22,15 +22,15 @@
     --line: #e1e4e0;
     --rule: #c9cdc8;
     --accent: #004747;
-    --sora: "Sora", ui-sans-serif, system-ui, sans-serif;
-    --manrope: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    --heading: "Source Sans 3", sans-serif;
+    --body: "Lato", sans-serif;
     --mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--paper); color: var(--text);
-    font-family: var(--manrope); font-size: 17px; line-height: 1.65;
+    font-family: var(--body); font-size: 17px; line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 26px; }
@@ -39,23 +39,27 @@
   p { margin: 0 0 16px; }
   b, strong { font-weight: 600; color: var(--ink); }
 
-  /* ---- boundary-tick rule: the page's one recurring motif ---- */
+  /* Section rules */
   .hr {
     height: 1px; border: 0; margin: 26px 0 16px;
-    background-image: repeating-linear-gradient(to right, var(--rule) 0 5px, transparent 5px 9px);
+    background: var(--line);
   }
   .hr.tight { margin: 10px 0 20px; }
 
   /* ---- header ---- */
-  .head { padding: 64px 0 28px; text-align: center; }
+  .head { padding: 64px 26px 0; text-align: center; }
   .head .reslinks { display: flex; justify-content: center; flex-wrap: wrap; }
-  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
-  h1 { font-family: var(--sora); font-weight: 600; font-size: clamp(30px, 5vw, 42px); line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 8px; color: var(--ink); }
+  h1 { font-family: var(--heading); font-weight: 400; font-size: clamp(30px, 5vw, 42px); line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 8px; color: var(--ink); }
   .sub { font-size: clamp(17px, 2.2vw, 19px); color: var(--muted); font-weight: 400; margin: 0 0 24px; }
-  .authors { margin: 0 0 2px; font-size: 15px; }
-  .affil { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.01em; margin: 0; }
+  .authors { margin: 0 0 6px; font-size: 15px; }
+  .authors span, .affil span { display: inline-block; }
+  .authors sup, .affil sup { font-size: 0.7em; margin-left: 2px; }
+  .affil span + span { margin-left: 12px; }
+  .venue { margin: 8px 0 0; font-size: 14px; color: var(--accent); }
+  .head + .wrap > figure:first-child { margin-top: 18px; }
+  .affil { font-family: var(--body); font-size: 13px; color: var(--muted); letter-spacing: 0.01em; margin: 0; }
 
-  .reslinks { font-family: var(--mono); font-size: 13px; line-height: 2; }
+  .reslinks { font-family: var(--body); font-size: 13px; line-height: 2; }
   .reslinks a { white-space: nowrap; }
   .reslinks .sep { color: var(--line); margin: 0 9px; }
   .reslinks .ext { color: var(--faint); font-size: 11px; }
@@ -67,15 +71,14 @@
 
   /* ---- sections ---- */
   section { padding: 20px 0; }
-  h2 { font-family: var(--sora); font-weight: 600; font-size: 22px; letter-spacing: -0.005em; margin: 0 0 4px; color: var(--ink); }
-  .sec-kick { font-family: var(--mono); font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+  h2 { font-family: var(--heading); font-weight: 600; font-size: 22px; letter-spacing: -0.005em; margin: 0 0 4px; color: var(--ink); }
 
   /* ---- booktabs table ---- */
   .tbl-wrap { overflow-x: auto; margin: 8px 0 10px; }
   table.book { border-collapse: collapse; margin: 0 auto; font-size: 15.5px; }
   table.book caption { caption-side: bottom; font-size: 13px; color: var(--muted); text-align: left; padding-top: 10px; font-family: var(--mono); }
   table.book th, table.book td { padding: 8px 20px; text-align: right; }
-  table.book th:first-child, table.book td:first-child { text-align: left; font-family: var(--manrope); }
+  table.book th:first-child, table.book td:first-child { text-align: left; font-family: var(--body); }
   table.book td.num, table.book th.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 14px; }
   table.book { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
   table.book thead th { border-bottom: 1px solid var(--ink); font-weight: 600; padding-bottom: 7px; }
@@ -83,10 +86,12 @@
   table.book tbody tr td { border: 0; }
   .hi { color: var(--accent); font-weight: 600; }
 
-  dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 11px 26px; margin: 4px 0 0; }
-  dl.facts dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--faint); padding-top: 3px; }
-  dl.facts dd { margin: 0; }
-  @media (max-width: 620px) { dl.facts { grid-template-columns: 1fr; gap: 2px 0; } dl.facts dt { padding-top: 12px; } }
+  table.facts { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+  table.facts th, table.facts td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  table.facts th { width: 110px; font-weight: 600; color: var(--ink); background: var(--panel); }
+  table.facts tr:first-child { border-top: 1px solid var(--line); }
+  table.facts td { overflow-wrap: anywhere; }
+  @media (max-width: 620px) { table.facts { font-size: 14px; } table.facts th, table.facts td { padding: 10px; } table.facts th { width: 76px; } }
   code { font-family: var(--mono); font-size: 0.85em; color: var(--ink); }
 
   /* ---- citation ---- */
@@ -98,99 +103,134 @@
   footer { border-top: 1px solid var(--rule); margin-top: 30px; padding: 22px 0 60px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
   footer .note { font-family: var(--mono); font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+  .reslinks a { display: inline-flex; align-items: center; gap: 4px; }
+  .link-icon { width: 17px; height: 17px; flex: none; }
+  .hf-icon { width: 19px; }
+  .results-wide { width: min(960px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); margin: 24px 0; }
+  .results-wide .tbl-wrap { margin-bottom: 12px; }
+  table.methods { width: 100%; font-size: 12px; }
+  table.methods th, table.methods td { padding: 7px 6px; white-space: nowrap; }
+  table.methods tbody th { text-align: left; font-weight: 400; }
+  table.methods td { font-variant-numeric: tabular-nums; }
+  table.methods .groups th { text-align: center; font-size: 11px; font-weight: 400; }
+  table.methods .ours { background: #edf2e9; }
+  table.methods .ours th { font-weight: 700; }
+  table.methods .method-group, table.methods .ours:first-of-type { border-top: 1px solid var(--line); }
+  table.methods caption { font-family: var(--body); font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .scroll-hint { display: none; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  @media (max-width: 1008px) { .scroll-hint { display: block; } }
+  table.field-sizes { width: 100%; min-width: 620px; }
+  table.field-sizes th, table.field-sizes td { padding: 9px 8px; }
+  .field-sizes .size-range { display: block; font-weight: 400; color: var(--muted); }
+  .tbl-wrap:focus-visible, .results-wide :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 </style>
 </head>
 <body>
 <main>
   <header class="head wrap">
-    <p class="kicker">Fields of The World · PlanetScope companion</p>
-    <h1>Fields of the Planet</h1>
+    <h1><span aria-hidden="true">🌾</span> Fields of the Planet <span aria-hidden="true">🪐</span></h1>
     <p class="sub">Field boundary mapping beyond 10 meters</p>
-    <p class="authors">Isaac Corley, Caleb Robinson, Jennifer Marcus, Hannah Kerner</p>
-    <p class="affil">Taylor Geospatial · 2026</p>
+    <p class="authors"><span><a href="https://isaac.earth/">Isaac Corley</a><sup>1</sup></span>, <span><a href="https://calebrob.com/">Caleb Robinson</a><sup>2</sup></span>, <span><a href="https://www.linkedin.com/in/jennifer-marcus-b559091/">Jennifer Marcus</a><sup>1</sup></span>, <span><a href="https://hannah-rae.github.io/">Hannah Kerner</a><sup>1,3</sup></span></p>
+    <p class="affil"><span><sup>1</sup> Taylor Geospatial</span> <span><sup>2</sup> Microsoft AI for Good Research Lab</span> <span><sup>3</sup> Arizona State University</span></p>
+    <p class="venue">Accepted to WACV 2027</p>
     <hr class="hr" />
     <nav class="reslinks">
-      <a href="https://arxiv.org/abs/2607.04449">Paper <span class="ext">(arXiv)</span></a><span class="sep">·</span>
-      <a href="https://github.com/taylor-geospatial/fields-of-the-planet">Code <span class="ext">(GitHub)</span></a><span class="sep">·</span>
-      <a href="https://huggingface.co/datasets/taylor-geospatial/ftw-planet">Dataset <span class="ext">(Hugging Face)</span></a><span class="sep">·</span>
-      <a href="https://huggingface.co/taylor-geospatial/ftp-b3">Model&nbsp;B3</a><span class="sep">·</span>
-      <a href="https://huggingface.co/taylor-geospatial/ftp-b7">Model&nbsp;B7</a>
+      <a href="https://arxiv.org/abs/2607.04449"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Paper <span class="ext">(arXiv)</span></a><span class="sep">·</span>
+      <a href="https://github.com/taylor-geospatial/fields-of-the-planet"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></svg>Code <span class="ext">(GitHub)</span></a><span class="sep">·</span>
+      <a href="https://huggingface.co/datasets/taylor-geospatial/ftw-planet"><img class="link-icon hf-icon" src="assets/huggingface.svg" alt="" aria-hidden="true">Dataset <span class="ext">(Hugging Face)</span></a><span class="sep">·</span>
+      <a href="https://huggingface.co/taylor-geospatial/ftp-b3"><img class="link-icon hf-icon" src="assets/huggingface.svg" alt="" aria-hidden="true">Model&nbsp;B3</a><span class="sep">·</span>
+      <a href="https://huggingface.co/taylor-geospatial/ftp-b7"><img class="link-icon hf-icon" src="assets/huggingface.svg" alt="" aria-hidden="true">Model&nbsp;B7</a>
     </nav>
   </header>
 
   <div class="wrap">
     <figure>
       <img src="assets/hero.webp" alt="Each row: a 10 m Sentinel-2 patch, the matched 3 m PlanetScope image, and the ground-truth FTW field boundaries." />
-      <figcaption><b>Fields of the Planet pairs each Fields of The World Sentinel-2 patch with a co-registered 3 m PlanetScope image and the original field-boundary labels.</b> Left to right: the FTW Sentinel-2 patch at 10 m, the matched PlanetScope surface-reflectance image at 3 m (4-band; RGB shown), and the ground-truth FTW vector polygons.</figcaption>
+      <figcaption><b>Paired imagery and field labels.</b> Left to right: the FTW Sentinel-2 patch at 10 m, the matched PlanetScope surface-reflectance image at 3 m (4-band; RGB shown), and the ground-truth FTW vector polygons.</figcaption>
     </figure>
 
     <section>
-      <p class="sec-kick">Abstract</p>
-      <h2>A controlled test of resolution for field delineation</h2>
+      <h2>Abstract</h2>
       <hr class="hr tight" />
-      <p>Field-boundary maps support crop monitoring, irrigation planning, and yield estimation, but many smallholder parcels span only a few 10 m Sentinel-2 pixels. Roughly 510 million farms under 2 ha account for about 84% of the world's farms by count, and a 10 m grid resolves their boundaries worst.</p>
+      <p>Field-boundary maps support crop monitoring, irrigation planning, and yield estimation, but many smallholder parcels span only a few 10 m Sentinel-2 pixels. At this resolution, neighboring parcels can be difficult to distinguish.</p>
       <p>Fields of the Planet (FTP) is a 3 m PlanetScope companion to Fields of The World (FTW). It keeps the same polygons, seasonal windows, and train/test splits, and pairs 133,168 patch-window targets across 24 countries with co-registered PlanetScope surface reflectance. This isolates the effect of spatial resolution, holding the labels and evaluation setup fixed and changing only the imagery.</p>
-      <p>We evaluate delineation as parcel recovery. Predictions are vectorized and scored as polygon objects, using panoptic quality (PQ), object F1 over the COCO IoU grid, and meter-scale matched-boundary error. Pixel overlap alone understates the benefit of higher resolution, so we do not rely on it.</p>
+      <p>We evaluate delineation as parcel recovery. Predictions are vectorized and scored as polygon objects, using panoptic quality (PQ), object F1 over the COCO IoU grid, and meter-scale matched-boundary error. Pixel overlap is reported alongside polygon-level metrics.</p>
     </section>
 
     <section>
-      <p class="sec-kick">Motivation</p>
-      <h2>The 10 m grid loses small fields before training begins</h2>
+      <h2>Label rasterization</h2>
       <hr class="hr tight" />
-      <p>The limit appears in the labels themselves. Rasterizing FTW's own polygons onto a 10 m grid merges adjacent parcels: only 7.5% of sub-0.5 ha fields remain separable as distinct polygons at 10 m, versus 88.3% at 3 m. A model trained on 10 m targets cannot recover fields the grid has already merged.</p>
+      <p>Rasterizing FTW polygons onto a 10 m grid can merge adjacent parcels: only 7.5% of sub-0.5 ha fields remain separable as distinct polygons at 10 m, versus 88.3% at 3 m. This comparison measures parcel separability after label rasterization and vectorization, before model training.</p>
       <figure>
         <img src="assets/qualitative.webp" alt="Qualitative comparison showing PlanetScope resolving dense smallholder parcels that Sentinel-2 merges." />
-        <figcaption><b>PlanetScope resolves dense smallholder parcels that Sentinel-2 merges.</b> Held-out examples show the 3 m image, the 10 m image, ground truth, and model outputs as mask / vectorized-polygon pairs.</figcaption>
+        <figcaption><b>Qualitative comparison.</b> Held-out examples show the 3 m image, the 10 m image, ground truth, and model outputs as mask / vectorized-polygon pairs.</figcaption>
       </figure>
     </section>
 
     <section>
-      <p class="sec-kick">Results</p>
-      <h2>3 m imagery improves recovery and boundary localization</h2>
+      <h2>Results</h2>
       <hr class="hr tight" />
-      <p>We train matched U-Net models with an EfficientNet-B3 encoder on each sensor. Replacing 10 m Sentinel-2 with 3 m PlanetScope improves every polygon-level metric, with the largest relative gain on the smallholder fields a 10 m grid cannot resolve.</p>
-      <div class="tbl-wrap">
-        <table class="book">
-          <caption>Macro-averaged over the ten dense-label held-out countries. Better value in bold.</caption>
-          <thead>
-            <tr>
-              <th>Metric</th>
-              <th class="num">Sentinel-2 (10&nbsp;m)</th>
-              <th class="num">PlanetScope (3&nbsp;m)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Panoptic quality (PQ)</td><td class="num">21.0</td><td class="num hi">35.5</td></tr>
-            <tr><td>PQ on fields &lt; 0.5 ha</td><td class="num">5.8</td><td class="num hi">15.7</td></tr>
-            <tr><td>Object F1 at IoU 0.5</td><td class="num">28.9</td><td class="num hi">46.2</td></tr>
-            <tr><td>Matched-boundary error (m)</td><td class="num">18.6</td><td class="num hi">7.4</td></tr>
-          </tbody>
-        </table>
+      <p>Models trained on FTP recover more individual fields and trace their boundaries more accurately than the Sentinel-2 baselines. The released Delineate Anything models miss many fields on this benchmark.</p>
+      <div class="results-wide">
+        <p class="scroll-hint">Scroll horizontally to view all metrics →</p>
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="Cross-method results; scroll horizontally to see all metrics">
+          <table class="book methods">
+            <caption>Polygon-level evaluation on ten dense-label held-out countries, macro-averaged. Quality and F1 scores are percentage points; boundary errors are in meters. Best value in each numeric column is bold.</caption>
+            <thead><tr class="groups"><th colspan="3"></th><th colspan="3" scope="colgroup">Panoptic quality</th><th colspan="2"></th><th colspan="2" scope="colgroup">Boundary error (m)</th><th></th></tr><tr><th scope="col">Method</th><th scope="col">Sensor</th><th scope="col">Backbone</th><th scope="col">PQ ↑</th><th scope="col">SQ ↑</th><th scope="col">RQ@0.5 ↑</th><th scope="col">F1[0.5:0.95] ↑</th><th scope="col">|ΔN|/N ↓</th><th scope="col">Mean ↓</th><th scope="col">p95 ↓</th><th scope="col">Pixel IoU</th></tr></thead>
+            <tbody><tr><th scope="row">Delineate Anything</th><td>PlanetScope</td><td>YOLO11x</td><td>9.5</td><td>73.3</td><td>12.7</td><td>7.0</td><td>0.75</td><td>13.7</td><td>37.8</td><td>51.1</td></tr>
+<tr><th scope="row">Delineate Anything-S</th><td>PlanetScope</td><td>YOLO11n</td><td>3.5</td><td>70.8</td><td>4.8</td><td>2.5</td><td>0.82</td><td>13.2</td><td>34.2</td><td>40.7</td></tr>
+<tr><th scope="row">Delineate Anything v2</th><td>PlanetScope</td><td>YOLO11x</td><td>7.5</td><td>75.0</td><td>10.0</td><td>5.6</td><td>0.82</td><td>9.4</td><td>25.5</td><td>27.1</td></tr>
+<tr class="method-group"><th scope="row">FTW-PRUE+</th><td>Sentinel-2</td><td>EfficientNet-B3</td><td>21.0</td><td>71.4</td><td>28.9</td><td>14.6</td><td>0.33</td><td>18.6</td><td>54.7</td><td>61.8</td></tr>
+<tr><th scope="row">FTW-PRUE+</th><td>Sentinel-2</td><td>EfficientNet-B7</td><td>24.2</td><td>71.0</td><td>32.8</td><td>17.2</td><td>0.35</td><td>14.4</td><td>43.4</td><td>63.6</td></tr>
+<tr class="ours"><th scope="row">FTP-PRUE+ (ours)</th><td>PlanetScope</td><td>EfficientNet-B3</td><td><strong>35.5</strong></td><td><strong>75.7</strong></td><td><strong>46.2</strong></td><td><strong>27.1</strong></td><td>0.33</td><td><strong>7.4</strong></td><td><strong>22.8</strong></td><td>68.8</td></tr>
+<tr class="ours"><th scope="row">FTP-PRUE+ (ours)</th><td>PlanetScope</td><td>EfficientNet-B7</td><td>35.4</td><td>74.4</td><td>46.1</td><td>27.0</td><td><strong>0.30</strong></td><td><strong>7.4</strong></td><td><strong>22.8</strong></td><td><strong>74.2</strong></td></tr>
+</tbody>
+          </table>
+        </div>
       </div>
-      <p>Matched boundaries are also localized more than twice as accurately. A finer output grid alone (upsampled Sentinel-2) does not close the gap, because it cannot recover edges the input never resolved.</p>
+      <p>Mean error on matched boundaries decreases from 18.6 m to 7.4 m. Upsampling Sentinel-2 improves parcel recovery but does not close the boundary-accuracy gap.</p>
       <figure>
         <img src="assets/improvement.webp" alt="Held-out patches with the largest FTW to FTP polygon-PQ improvement." />
-        <figcaption><b>Where 3 m helps most.</b> Held-out patches with the largest FTW→FTP polygon-PQ improvement. In dense smallholder scenes the Sentinel-2 model merges neighboring parcels or leaves gaps, while the PlanetScope model recovers more of the parcel structure.</figcaption>
+        <figcaption><b>Examples with large PQ improvements.</b> Held-out patches with the largest FTW→FTP polygon-PQ improvement. In dense smallholder scenes the Sentinel-2 model merges neighboring parcels or leaves gaps, while the PlanetScope model recovers more of the parcel structure.</figcaption>
       </figure>
     </section>
 
     <section>
-      <p class="sec-kick">Dataset</p>
-      <h2>Release contents</h2>
+      <h2>Results by field size</h2>
       <hr class="hr tight" />
-      <dl class="facts">
-        <dt>Coverage</dt><dd>66,584 patches · 133,168 image-window pairs · 24 countries / 25 labeled regions</dd>
-        <dt>Imagery</dt><dd>PlanetScope <code>ortho_analytic_4b_sr</code> — 4 bands (B/G/R/NIR), ~3 m GSD, native UTM, <code>uint16</code></dd>
-        <dt>Windows</dt><dd>Two seasonal acquisitions per patch (planting and harvest)</dd>
-        <dt>Labels</dt><dd>3-class raster (background / interior / boundary) plus the original FTW vector polygons as GeoParquet</dd>
-        <dt>Format</dt><dd>One WebDataset tar per region (25 shards, ~94 GiB) and a GeoParquet index</dd>
-        <dt>License</dt><dd>CC-BY-NC 4.0 (inherits Planet's non-commercial terms); labels carry their per-region FTW licenses</dd>
-      </dl>
+      <p>Higher-resolution imagery helps recover small and medium-sized fields that are difficult to distinguish in Sentinel-2. Small fields benefit substantially, though they remain the hardest to delineate.</p>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Results by field size; scroll horizontally on small screens">
+        <table class="book methods field-sizes">
+          <caption>Panoptic quality (PQ ↑) by field area on the same ten held-out countries. Scores are percentage points; best in each column is bold.</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Backbone</th><th scope="col">Small<span class="size-range">&lt; 0.5 ha</span></th><th scope="col">Medium<span class="size-range">0.5–2 ha</span></th><th scope="col">Large<span class="size-range">≥ 2 ha</span></th></tr></thead>
+          <tbody><tr><th scope="row">Delineate Anything</th><td>YOLO11x</td><td>1.7</td><td>7.1</td><td>16.3</td></tr>
+<tr><th scope="row">Delineate Anything-S</th><td>YOLO11n</td><td>0.8</td><td>2.8</td><td>6.7</td></tr>
+<tr><th scope="row">Delineate Anything v2</th><td>YOLO11x</td><td>4.4</td><td>11.4</td><td>14.8</td></tr>
+<tr class="method-group"><th scope="row">FTW-PRUE+</th><td>EfficientNet-B3</td><td>5.8</td><td>25.3</td><td>33.8</td></tr>
+<tr><th scope="row">FTW-PRUE+</th><td>EfficientNet-B7</td><td>7.5</td><td>28.4</td><td>37.7</td></tr>
+<tr class="ours"><th scope="row">FTP-PRUE+ (ours)</th><td>EfficientNet-B3</td><td><strong>15.7</strong></td><td>39.2</td><td><strong>52.0</strong></td></tr>
+<tr class="ours"><th scope="row">FTP-PRUE+ (ours)</th><td>EfficientNet-B7</td><td>15.6</td><td><strong>40.6</strong></td><td>50.9</td></tr></tbody>
+        </table>
+      </div>
     </section>
 
     <section>
-      <p class="sec-kick">Citation</p>
-      <h2>BibTeX</h2>
+      <h2>Dataset</h2>
+      <hr class="hr tight" />
+      <table class="facts" aria-label="Dataset details">
+        <tbody>
+          <tr><th scope="row">Coverage</th><td>66,584 patches · 133,168 image-window pairs · 24 countries / 25 labeled regions</td></tr>
+          <tr><th scope="row">Imagery</th><td>PlanetScope <code>ortho_analytic_4b_sr</code> — 4 bands (B/G/R/NIR), ~3 m GSD, native UTM, <code>uint16</code></td></tr>
+          <tr><th scope="row">Acquisitions</th><td>Two seasonal acquisitions per patch (planting and harvest)</td></tr>
+          <tr><th scope="row">Labels</th><td>3-class raster (background / interior / boundary) plus the original FTW vector polygons as GeoParquet</td></tr>
+          <tr><th scope="row">Format</th><td>One WebDataset tar per region (25 shards, ~94 GiB) and a GeoParquet index</td></tr>
+          <tr><th scope="row">License</th><td>CC-BY-NC 4.0 (inherits Planet's non-commercial terms); labels carry their per-region FTW licenses</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Citation</h2>
       <hr class="hr tight" />
       <div class="cite">
         <button class="copy" id="copyBtn">Copy</button>

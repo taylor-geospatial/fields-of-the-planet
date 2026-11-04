@@ -2,6 +2,8 @@
 <h1>Fields of the Planet</h1>
 <h3>Field Boundary Mapping Beyond 10 Meters</h3>
 
+**Accepted to WACV 2027**
+
 **[Isaac Corley](https://isaac.earth)** · **[Caleb Robinson](https://calebrob.com/)** · **Jennifer Marcus** · **[Hannah Kerner](https://hannah-rae.github.io/)**
 
 <a href="https://arxiv.org/abs/2607.04449"><img src="https://img.shields.io/badge/arXiv-2607.04449-red" alt="arXiv"></a>
